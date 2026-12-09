@@ -1,34 +1,80 @@
 <!DOCTYPE html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BohnenWerk GmbH · Vertriebs-Dashboard</title><style>:root{--ink:#1F1712;--ink2:#4A3B31;--brand:#14532D;--accent:#0E9F6E;--line:#EADFD6;--wash:#FAF6F2}
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BohnenWerk GmbH · Vertriebs-Dashboard</title><style>:root{--ink:#1F1712;--ink2:#4A3B31;--brand:#14532D;--accent:#0E9F6E;--line:#EADFD6;--wash:#FAF6F2;--sel:#E4F6EE}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink2);line-height:1.5}
 .w{max-width:960px;margin:0 auto;padding:24px 16px 40px}h1{font-size:clamp(1.6rem,5vw,2.4rem);color:var(--ink);line-height:1.1;letter-spacing:-.02em}
-.stand{margin:8px 0 22px;font-size:.95rem}.stand b{color:var(--ink)}
-.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
-.kk{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--wash)}.kk span{font-size:.85rem}.kk strong{display:block;font-size:clamp(1.5rem,5vw,2rem);color:var(--brand);line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
-h2{font-size:1.1rem;color:var(--ink);margin-bottom:12px}.row{margin-bottom:14px}.rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;margin-bottom:5px}.rh b{color:var(--ink)}
+.stand{margin:8px 0 6px;font-size:.95rem}.stand b{color:var(--ink)}.tipp{font-size:.88rem;margin-bottom:18px;color:#7A6A5E}
+button{font:inherit;color:inherit;text-align:left;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kk{display:block;width:100%;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--wash);transition:border-color .15s,background .15s}
+.kk:hover{border-color:var(--accent)}.kk[aria-expanded=true]{border-color:var(--brand);background:var(--sel)}
+.kk span{font-size:.85rem}.kk strong{display:block;font-size:clamp(1.5rem,5vw,2rem);color:var(--brand);line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.kk em{display:block;font-style:normal;font-size:.78rem;color:#7A6A5E;margin-top:4px}
+#detail{border:1.5px solid var(--brand);background:var(--sel);border-radius:16px;padding:16px;margin-bottom:24px}
+#detail h3{color:var(--ink);font-size:1.1rem;margin-bottom:6px}#detail p{margin:6px 0;font-size:.95rem}
+#detail table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem;background:#fff;border-radius:10px;overflow:hidden}
+#detail th,#detail td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}#detail th:first-child,#detail td:first-child{text-align:left}
+#detail th{font-size:.78rem;color:var(--ink);background:var(--wash)}#detail tr.sum td{font-weight:700;color:var(--ink);border-bottom:0}
+#detail .zu{font-size:.82rem;color:#7A6A5E;margin-top:8px}
+#detail .x{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 10px;font-size:.85rem}
+h2{font-size:1.1rem;color:var(--ink);margin-bottom:10px}.row{display:block;width:100%;margin-bottom:8px;padding:9px 10px;border:1.5px solid transparent;border-radius:12px}
+.row:hover{border-color:var(--line);background:var(--wash)}.row[aria-expanded=true]{border-color:var(--brand);background:var(--sel)}
+.rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;margin-bottom:5px}.rh b{color:var(--ink)}
 .bar{height:16px;background:var(--wash);border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .err{border:1.5px solid #B42318;background:#FEF3F2;color:#7A1A12;border-radius:12px;padding:14px;margin-top:16px}
 @media(max-width:640px){.k{grid-template-columns:1fr}}</style></head>
-<body><div class="w"><h1>Vertriebs-Dashboard</h1><p class="stand">Stand der Daten: <b id="stand">wird geladen …</b></p>
-<div class="k"><div class="kk"><span>Leads offen</span><strong id="k1">–</strong></div><div class="kk"><span>Wert offen</span><strong id="k2">–</strong></div><div class="kk"><span>Angebote</span><strong id="k3">–</strong></div></div>
+<body><div class="w"><h1>Vertriebs-Dashboard</h1><p class="stand">Stand der Daten: <b id="stand">wird geladen …</b></p><p class="tipp">Alle Kacheln und Balken lassen sich antippen und zeigen, wie die Zahl zustande kommt.</p>
+<div class="k"><button class="kk" id="k1" data-k="leads" aria-expanded="false" disabled><span>Leads offen</span><strong>–</strong><em>Antippen für Details</em></button><button class="kk" id="k2" data-k="wert" aria-expanded="false" disabled><span>Wert offen</span><strong>–</strong><em>Antippen für Details</em></button><button class="kk" id="k3" data-k="angebote" aria-expanded="false" disabled><span>Angebote</span><strong>–</strong><em>Antippen für Details</em></button></div>
+<section id="detail" hidden aria-live="polite"></section>
 <h2>Nach Status</h2><div id="bars"></div><div id="err" class="err" hidden></div></div>
 <script>
 (function(){
 var OFFEN=["Neu","Kontaktiert","Angebot"],$=function(i){return document.getElementById(i)};
 var eur=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0,minimumFractionDigits:0});
+var pct=new Intl.NumberFormat("de-DE",{style:"percent",maximumFractionDigits:0});
 var num=function(v){v=Number(v);return isFinite(v)?v:0};
+var D=[],sel=null;
 function fehler(t){$("stand").textContent="nicht verfügbar";var e=$("err");e.hidden=false;e.textContent=t}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function istOffen(s){return OFFEN.indexOf(s.Status)>-1}
+function summe(list,f){return list.reduce(function(a,s){return a+num(s[f])},0)}
+function schnitt(n,w){return n>0?eur.format(w/n):"–"}
+function tabelle(list,mitSumme){
+ var t=el("table"),h=el("tr");["Status","Leads","Summe","Ø je Lead"].forEach(function(x){h.appendChild(el("th",x))});t.appendChild(h);
+ list.forEach(function(s){var r=el("tr");r.appendChild(el("td",s.Status));r.appendChild(el("td",String(num(s.count_Name))));r.appendChild(el("td",eur.format(num(s.sum_Wert))));r.appendChild(el("td",schnitt(num(s.count_Name),num(s.sum_Wert))));t.appendChild(r)});
+ if(mitSumme){var n=summe(list,"count_Name"),w=summe(list,"sum_Wert"),r=el("tr",undefined,"sum");r.appendChild(el("td","Zusammen"));r.appendChild(el("td",String(n)));r.appendChild(el("td",eur.format(w)));r.appendChild(el("td",schnitt(n,w)));t.appendChild(r)}
+ return t}
+function inhalt(key){
+ var box=document.createDocumentFragment(),offen=D.filter(istOffen),n=summe(offen,"count_Name"),w=summe(offen,"sum_Wert");
+ if(key==="leads"){box.appendChild(el("h3","Leads offen: "+n));box.appendChild(el("p","Das sind alle Leads, über die noch nicht entschieden ist: die Status Neu, Kontaktiert und Angebot zusammen. Gewonnene und verlorene Leads zählen nicht mit."));box.appendChild(tabelle(offen,true))}
+ else if(key==="wert"){box.appendChild(el("h3","Wert offen: "+eur.format(w)));box.appendChild(el("p","Das ist die Summe der Werte aller offenen Leads, also von Neu, Kontaktiert und Angebot. Im Schnitt ist ein offener Lead "+schnitt(n,w)+" wert."));box.appendChild(tabelle(offen,true))}
+ else if(key==="angebote"){var a=D.filter(function(s){return s.Status==="Angebot"}),an=summe(a,"count_Name"),aw=summe(a,"sum_Wert");box.appendChild(el("h3","Angebote: "+an));box.appendChild(el("p","Das sind die Leads im Status Angebot. Sie haben zusammen einen Wert von "+eur.format(aw)+" und sind Teil der offenen Leads."));if(a.length)box.appendChild(tabelle(a,false));if(n>0)box.appendChild(el("p","Anteil an den offenen Leads: "+pct.format(an/n)+(w>0?" der Anzahl, "+pct.format(aw/w)+" des offenen Werts.":".")))}
+ else{var s=D[key],c=num(s.count_Name),v=num(s.sum_Wert),all=summe(D,"count_Name"),allw=summe(D,"sum_Wert");
+  box.appendChild(el("h3","Status „"+s.Status+"“: "+c+(c===1?" Lead":" Leads")));
+  box.appendChild(el("p","Summe der Werte: "+eur.format(v)+". Ø je Lead: "+schnitt(c,v)+"."));
+  box.appendChild(el("p","Anteil an allen Leads: "+(all>0?pct.format(c/all):"–")+". Anteil am Gesamtwert: "+(allw>0?pct.format(v/allw):"–")+"."));
+  box.appendChild(el("p",istOffen(s)?"Dieser Status zählt zu „Leads offen“ und „Wert offen“.":"Dieser Status zählt nicht zu „Leads offen“ und „Wert offen“, weil er schon entschieden ist."));}
+ box.appendChild(el("p","Aus Datenschutzgründen zeigt das Dashboard nur Summen je Status, keine Namen oder E-Mail-Adressen.","zu"));
+ return box}
+function zeigen(key,btn){
+ var d=$("detail"),btns=document.querySelectorAll("[data-k]");
+ if(sel===key){sel=null;d.hidden=true;btns.forEach(function(b){b.setAttribute("aria-expanded","false")});return}
+ sel=key;btns.forEach(function(b){b.setAttribute("aria-expanded",b.getAttribute("data-k")===String(key)?"true":"false")});
+ d.textContent="";var x=el("button","Schließen","x");x.type="button";x.addEventListener("click",function(){zeigen(key,btn)});d.appendChild(x);d.appendChild(inhalt(key));d.hidden=false;
+ if(d.scrollIntoView)d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+document.querySelectorAll(".kk").forEach(function(b){b.addEventListener("click",function(){zeigen(b.getAttribute("data-k"),b)})});
 fetch("daten.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
  if(!d||!Array.isArray(d.status))throw new Error("format");
- $("stand").textContent=d.stand||"unbekannt";
+ D=d.status;$("stand").textContent=d.stand||"unbekannt";
  var n=0,s=0,a=0;
- d.status.forEach(function(e){if(OFFEN.indexOf(e.Status)>-1){n+=num(e.count_Name);s+=num(e.sum_Wert)}if(e.Status==="Angebot")a+=num(e.count_Name)});
- $("k1").textContent=n;$("k2").textContent=eur.format(s);$("k3").textContent=a;
- var max=Math.max.apply(null,d.status.map(function(e){return num(e.count_Name)}).concat([1])),h="";
- d.status.forEach(function(e){var c=num(e.count_Name);var el=document.createElement("div");el.textContent=e.Status;
-  h+='<div class="row"><div class="rh"><b>'+el.innerHTML+'</b><span>'+c+' Leads · '+eur.format(num(e.sum_Wert))+'</span></div><div class="bar"><i style="width:'+(c/max*100)+'%"></i></div></div>'});
- $("bars").innerHTML=h;
+ D.forEach(function(e){if(istOffen(e)){n+=num(e.count_Name);s+=num(e.sum_Wert)}if(e.Status==="Angebot")a+=num(e.count_Name)});
+ [["k1",n],["k2",eur.format(s)],["k3",a]].forEach(function(p){var b=$(p[0]);b.querySelector("strong").textContent=p[1];b.disabled=false});
+ var max=Math.max.apply(null,D.map(function(e){return num(e.count_Name)}).concat([1])),bars=$("bars");
+ D.forEach(function(e,i){var c=num(e.count_Name),b=el("button",undefined,"row");b.type="button";b.setAttribute("data-k",String(i));b.setAttribute("aria-expanded","false");
+  var h=el("div",undefined,"rh");h.appendChild(el("b",e.Status));h.appendChild(el("span",c+" Leads · "+eur.format(num(e.sum_Wert))));
+  var bar=el("div",undefined,"bar"),f=document.createElement("i");f.style.width=(c/max*100)+"%";bar.appendChild(f);b.appendChild(h);b.appendChild(bar);
+  b.addEventListener("click",function(){zeigen(String(i),b)});bars.appendChild(b)});
 }).catch(function(){fehler("Die Daten konnten nicht geladen werden. Bitte prüfe, ob die Datei daten.json im selben Ordner wie dashboard.html liegt und gültig ist, und lade die Seite neu. Beim direkten Öffnen von der Festplatte blockieren manche Browser das Laden; auf GitHub Pages funktioniert es.")});
 })();
 </script></body></html>
