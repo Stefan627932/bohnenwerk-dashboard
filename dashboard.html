@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BohnenWerk GmbH · Vertriebs-Dashboard</title><style>:root{--ink:#1F1712;--ink2:#4A3B31;--brand:#14532D;--accent:#0E9F6E;--line:#EADFD6;--wash:#FAF6F2}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink2);line-height:1.5}
+.w{max-width:960px;margin:0 auto;padding:24px 16px 40px}h1{font-size:clamp(1.6rem,5vw,2.4rem);color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.stand{margin:8px 0 22px;font-size:.95rem}.stand b{color:var(--ink)}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.kk{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--wash)}.kk span{font-size:.85rem}.kk strong{display:block;font-size:clamp(1.5rem,5vw,2rem);color:var(--brand);line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+h2{font-size:1.1rem;color:var(--ink);margin-bottom:12px}.row{margin-bottom:14px}.rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;margin-bottom:5px}.rh b{color:var(--ink)}
+.bar{height:16px;background:var(--wash);border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.err{border:1.5px solid #B42318;background:#FEF3F2;color:#7A1A12;border-radius:12px;padding:14px;margin-top:16px}
+@media(max-width:640px){.k{grid-template-columns:1fr}}</style></head>
+<body><div class="w"><h1>Vertriebs-Dashboard</h1><p class="stand">Stand der Daten: <b id="stand">wird geladen …</b></p>
+<div class="k"><div class="kk"><span>Leads offen</span><strong id="k1">–</strong></div><div class="kk"><span>Wert offen</span><strong id="k2">–</strong></div><div class="kk"><span>Angebote</span><strong id="k3">–</strong></div></div>
+<h2>Nach Status</h2><div id="bars"></div><div id="err" class="err" hidden></div></div>
+<script>
+(function(){
+var OFFEN=["Neu","Kontaktiert","Angebot"],$=function(i){return document.getElementById(i)};
+var eur=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0,minimumFractionDigits:0});
+var num=function(v){v=Number(v);return isFinite(v)?v:0};
+function fehler(t){$("stand").textContent="nicht verfügbar";var e=$("err");e.hidden=false;e.textContent=t}
+fetch("daten.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
+ if(!d||!Array.isArray(d.status))throw new Error("format");
+ $("stand").textContent=d.stand||"unbekannt";
+ var n=0,s=0,a=0;
+ d.status.forEach(function(e){if(OFFEN.indexOf(e.Status)>-1){n+=num(e.count_Name);s+=num(e.sum_Wert)}if(e.Status==="Angebot")a+=num(e.count_Name)});
+ $("k1").textContent=n;$("k2").textContent=eur.format(s);$("k3").textContent=a;
+ var max=Math.max.apply(null,d.status.map(function(e){return num(e.count_Name)}).concat([1])),h="";
+ d.status.forEach(function(e){var c=num(e.count_Name);var el=document.createElement("div");el.textContent=e.Status;
+  h+='<div class="row"><div class="rh"><b>'+el.innerHTML+'</b><span>'+c+' Leads · '+eur.format(num(e.sum_Wert))+'</span></div><div class="bar"><i style="width:'+(c/max*100)+'%"></i></div></div>'});
+ $("bars").innerHTML=h;
+}).catch(function(){fehler("Die Daten konnten nicht geladen werden. Bitte prüfe, ob die Datei daten.json im selben Ordner wie dashboard.html liegt und gültig ist, und lade die Seite neu. Beim direkten Öffnen von der Festplatte blockieren manche Browser das Laden; auf GitHub Pages funktioniert es.")});
+})();
+</script></body></html>
