@@ -1,30 +1,10 @@
 {
-  "stand": "09.12.2026 10:16",
+  "stand": "09.12.2026 10:20",
   "status": [
-    {
-      "count_Name": 6,
-      "sum_Wert": 1780,
-      "Status": "Neu"
-    },
-    {
-      "count_Name": 3,
-      "sum_Wert": 720,
-      "Status": "Kontaktiert"
-    },
-    {
-      "count_Name": 2,
-      "sum_Wert": 830,
-      "Status": "Angebot"
-    },
-    {
-      "count_Name": 2,
-      "sum_Wert": 840,
-      "Status": "Gewonnen"
-    },
-    {
-      "count_Name": 1,
-      "sum_Wert": 210,
-      "Status": "Verloren"
-    }
+    {"Status": "Neu", "count_Name": 5, "sum_Wert": 1040},
+    {"Status": "Kontaktiert", "count_Name": 3, "sum_Wert": 720},
+    {"Status": "Angebot", "count_Name": 2, "sum_Wert": 830},
+    {"Status": "Gewonnen", "count_Name": 2, "sum_Wert": 840},
+    {"Status": "Verloren", "count_Name": 1, "sum_Wert": 210}
   ]
 }
