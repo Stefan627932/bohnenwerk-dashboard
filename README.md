@@ -2,7 +2,7 @@
 
 Erfundene Firma für den Kurs Prozessautomatisierung und KI-Integration (PKI), Franklin Institut.
 
-Veröffentlicht mit GitHub Pages: https://stefan627932.github.io/Bohnenwerk-Dashboard/
+Veröffentlicht mit GitHub Pages: https://stefan627932.github.io/bohnenwerk-dashboard/
 
 ## Was ist was?
 
